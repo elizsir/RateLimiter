@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+option csharp_namespace = "RateLimiter.Writer";
+
+package writer;
+
+service Writer {
+  rpc CreateLimitAsync (CreateLimitRequest) returns (CreateLimitResponse);
+  rpc GetLimitByRouteAsync (GetLimitByRouteRequest) returns (GetLimitByRouteResponse);
+  rpc UpdateLimitAsync (UpdateLimitRequest) returns (UpdateLimitResponse);
+  rpc DeleteLimitAsync (DeleteLimitRequest) returns (DeleteLimitResponse);
+}
+
+message CreateLimitRequest {
+  string route = 1;
+  int32 requests_per_minute = 2;
+}
+
+message CreateLimitResponse {
+  string route = 1;
+  int32 requests_per_minute = 2;
+}
+
+message GetLimitByRouteRequest {
+  string route = 1;
+}
+
+message GetLimitByRouteResponse {
+  int32 requests_per_minute = 1;
+}
+
+message UpdateLimitRequest {
+  string route = 1;
+  int32 requests_per_minute = 2;
+}
+
+message UpdateLimitResponse {
+  string route = 1;
+  int32 requests_per_minute = 2;
+}
+
+message DeleteLimitRequest {
+  string route = 1;
+}
+
+message DeleteLimitResponse {}
